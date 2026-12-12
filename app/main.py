@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select, func
 from agents import Runner
 from app.config import settings
+from app.golos import router as golos_router
 from app.db import SessionLocal, TaskRecord, init_db
 from app.agent_factory import build_team, load_registry
 @asynccontextmanager
@@ -15,6 +16,7 @@ async def lifespan(app):
     if settings.openai_api_key: app.state.director, app.state.team=build_team()
     yield
 app=FastAPI(title="Директор OpenAI",version="0.1.0",lifespan=lifespan)
+app.include_router(golos_router)
 @app.get("/", include_in_schema=False)
 def dashboard():
     return FileResponse(Path(__file__).parent / "static" / "index.html")

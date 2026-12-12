@@ -10,7 +10,7 @@ agents:
   dizayner: {name: Дизайнер, description: Проектирует интерфейсы, prompt: agents/prompts/dizayner.md}
   razrabotchik: {name: Разработчик, description: Реализует код по согласованным требованиям, prompt: agents/prompts/razrabotchik.md}
   devops: {name: DevOps, description: Настраивает CI/CD и эксплуатацию, prompt: agents/prompts/devops.md}
-  marketolog: {name: Маркетолог, description: Разрабатывает позиционирование и запуск, prompt: agents/prompts/marketolog.md}
+  marketolog: {name: Маркетолог, description: Разрабатывает позиционирование и запуск. Озвучивает русские тексты локально через «Голос», prompt: agents/prompts/marketolog.md}
   testirovshchik: {name: Тестировщик, description: Проверяет критерии приёмки, prompt: agents/prompts/testirovshchik.md}
   bezopasnik: {name: Безопасник, description: Проверяет безопасность перед выпуском, prompt: agents/prompts/bezopasnik.md}
   auditor: {name: Аудитор, description: Проводит независимый аудит, prompt: agents/prompts/auditor.md}

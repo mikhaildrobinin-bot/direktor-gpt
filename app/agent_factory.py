@@ -35,6 +35,8 @@ def _read_optional(path: Path) -> str:
 
 def _instructions(agent_id: str, prompt_path: str) -> str:
     sections = [_read_optional(ROOT / prompt_path)]
+    if agent_id == "marketolog":
+        sections.append((ROOT / "skills/golos-ru/SKILL.md").read_text(encoding="utf-8"))
     rule_key, manual_key = CONTEXT.get(agent_id, (None, None))
     if rule_key:
         sections.append(_read_optional(ROOT / "agents/source/rules" / f"{rule_key}.md"))

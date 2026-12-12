@@ -19,7 +19,45 @@ small,.muted{color:#aebbd0}.status{display:inline-block;border-radius:100px;back
 .error{color:#ffaaa7}.success{color:#88e7bd}a{color:#a9caff}
 </style></head>
 <body><main><header><div><h1>Директор</h1><p>Команда ИИ-агентов · локальная панель</p></div><span class="status" id="connection">Проверяем подключение…</span></header>
-<section class="panel"><h2>Новая задача</h2><form id="task-form"><label for="instruction" class="muted">Опиши, что нужно сделать</label><textarea id="instruction" minlength="5" maxlength="12000" required placeholder="Например: составь план запуска проекта и распредели задачи между специалистами"></textarea><div class="toolbar"><button id="submit" type="submit">Запустить директора</button><small id="message" role="status" aria-live="polite">Задача выполняется через OpenAI API и может потребовать времени и оплаты.</small></div></form></section>
+<section class="panel"><h2>Новая задача</h2><form id="task-form"><label for="instruction" class="muted">Задача для OpenAI. Для озвучки используйте отдельное поле ниже.</label><textarea id="instruction" minlength="5" maxlength="12000" required placeholder="Например: составь план запуска проекта и распредели задачи между специалистами"></textarea><div class="toolbar"><button id="submit" type="submit">Запустить директора</button><small id="message" role="status" aria-live="polite">Задача выполняется через OpenAI API и может потребовать времени и оплаты.</small></div></form></section>
+<section class="panel"><h2>Маркетолог · Озвучка</h2>
+<p>Текст остаётся на Mac. Для коммерческой записи проверьте лицензию модели. Silero — только для некоммерческого использования.</p>
+<form id="golos"><textarea aria-label="Текст для озвучки" name="text" required maxlength="12000" placeholder="Введите готовый текст с «ё» и расшифрованными сокращениями"></textarea>
+<div class="toolbar">
+<label>Голос <select name="voice">
+<optgroup label="Silero"><option>kseniya</option><option>xenia</option><option>baya</option><option>aidar</option><option>eugene</option></optgroup>
+<optgroup label="Qwen"><option>Serena</option><option>Vivian</option><option>Ryan</option><option>Aiden</option></optgroup>
+<optgroup label="macOS"><option>Milena</option><option>Yuri</option><option>Yuri (Enhanced)</option></optgroup></select></label>
+<label>Скорость <input name="speed" type="number" min="0.65" max="1.5" step="any" value="0.96" required></label>
+<label>Пауза, с <input name="pause" type="number" min="0" max="2" step="any" value="0.30" required></label>
+<label>Формат <select name="format"><option value="mp3">MP3</option><option value="wav">WAV</option></select></label>
+<button>Озвучить локально</button></div></form>
+<div class="toolbar" id="recording" role="status"></div></section>
+<script>
+document.getElementById('golos').onsubmit=async event=>{
+  event.preventDefault();
+  const form=event.target, btn=form.querySelector('button'), result=document.getElementById('recording');
+  const data=Object.fromEntries(new FormData(form));
+  btn.disabled=true;
+  const old=result.querySelector('audio');
+  if(old) URL.revokeObjectURL(old.src);
+  result.textContent='Идёт запись…';
+  try {
+    const response=await fetch('/agents/marketolog/golos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    if(!response.ok) {
+      const {detail}=await response.json();
+      throw Error(typeof detail==='string'?detail:'Проверьте текст и параметры.');
+    }
+    const audio=document.createElement('audio'), link=document.createElement('a');
+    audio.controls=true;
+    link.href=audio.src=URL.createObjectURL(await response.blob());
+    link.download='golos-'+data.voice+'-'+Date.now()+'.'+data.format;
+    link.textContent='Скачать · '+data.voice;
+    result.replaceChildren(audio,link);
+  } catch(error) {result.textContent=error.message}
+  finally {btn.disabled=false}
+};
+</script>
 <section class="panel"><div class="toolbar" style="margin-top:0"><h2>История задач</h2><button type="button" id="refresh">Обновить</button></div><div id="tasks"><p>Загружаем задачи…</p></div></section>
 <section class="panel"><h2>Команда агентов</h2><div id="agents" class="grid"><p>Загружаем список…</p></div></section>
 <p><small>Работает на этом компьютере. Не открывай доступ к серверу из интернета без авторизации. <a href="/docs">Технический API</a></small></p>

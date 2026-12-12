@@ -25,3 +25,4 @@ skills:
   security-audit: {category: security, assigned_to: [auditor], status: proposed_not_source_verified}
   supply-chain-risk: {category: security, assigned_to: [auditor], status: proposed_not_source_verified}
   sila-testov: {category: testing, assigned_to: [auditor], status: proposed_not_source_verified}
+  golos-ru: {category: audio, assigned_to: [marketolog], status: ready}
