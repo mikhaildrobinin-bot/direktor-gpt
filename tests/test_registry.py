@@ -4,7 +4,7 @@ from app.agent_factory import CONTEXT, ROOT, _instructions, load_registry
 
 def test_registry_contains_expected_team():
     agents = load_registry()["agents"]
-    assert len(agents) == 15
+    assert len(agents) == 16
     assert "director" in agents
     assert "rp" in agents
 
